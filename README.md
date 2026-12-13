@@ -1,59 +1,48 @@
-# AngularProjectDemo
+# Probador de textos con Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.2.
+Aplicación de práctica para explorar cómo un *pipe* transforma el texto en una plantilla de Angular. Incluye cinco ejemplos de clase y un probador interactivo que permite comparar distintas formas de acortar una frase.
 
-## Development server
+[Ver la pantalla completa](vista-previa.png) · [Consultar las adecuaciones](ADECUACIONES.md)
 
-To start a local development server, run:
+![Probador interactivo con controles de longitud y vista previa](adecuacion-preview.png)
 
-```bash
-ng serve
-```
+## Prueba el mismo texto de dos maneras
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abre **Ir al probador interactivo**, escribe `Angular transforma textos`, fija el límite en **10** y elige puntos suspensivos.
 
-## Code scaffolding
+| Respetar palabras completas | Resultado |
+| --- | --- |
+| Desactivado | `Angular tr...` |
+| Activado | `Angular...` |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+La terminación se agrega después del corte. Por eso el resultado puede superar el límite seleccionado. También puedes elegir una flecha, un carácter de elipsis o ninguna terminación.
 
-```bash
-ng generate component component-name
-```
+El probador admite límites de 10 a 200 caracteres, muestra contadores en tiempo real y permite copiar el resultado o restablecer el ejemplo.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Ejecutar en local
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Usa Node.js 24.15.0 o una versión posterior de la rama 24 y npm. El proyecto declara npm 11.12.1 e incluye Angular CLI como dependencia de desarrollo.
 
 ```bash
-ng build
+git clone https://github.com/angelloencisoa-sys/angular-project-demo.git
+cd angular-project-demo
+npm ci
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Abre [localhost:4200](http://localhost:4200) para ver la aplicación.
 
-## Running unit tests
+| Comando | Función |
+| --- | --- |
+| `npm test -- --watch=false` | Ejecuta las pruebas una vez con Angular CLI y Vitest. |
+| `npm run build` | Genera la compilación en `dist/`. |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Cómo funciona
 
-```bash
-ng test
+El [pipe truncate](src/app/truncate-pipe.ts) recibe el límite, la opción de conservar palabras enteras y la terminación. Por ejemplo:
+
+```html
+{{ textoLargo | truncate:40:true:' →' }}
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Los [ejemplos de clase](src/app/demo-pipes/demo-pipes.html) muestran cómo combinar esos parámetros. El [componente interactivo](src/app/text-playground/text-playground.ts) reutiliza el mismo pipe y contempla dos casos adicionales: textos que ya caben en el límite y palabras largas sin espacios donde cortar.
